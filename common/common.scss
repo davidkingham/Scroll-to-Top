@@ -1,9 +1,11 @@
 @use "lib/viewport";
 
 .move-up {
+  --scroll-to-top-side: #{$side_offset}px;
+  --scroll-to-top-bottom: #{$bottom_offset}px;
   position: fixed;
-  right: 30px;
-  bottom: 20px;
+  right: var(--scroll-to-top-side);
+  bottom: var(--scroll-to-top-bottom);
 
   // just below the composer, so the composer covers the button on desktop
   z-index: 399;
@@ -22,6 +24,21 @@
     opacity: 1;
   }
 
+  &.is-left {
+    right: auto;
+    left: var(--scroll-to-top-side);
+
+    // beside the sidebar instead of on top of it. Core centers the page on wide
+    // screens, so the sidebar can start some way in from the edge.
+    .has-sidebar-page & {
+      left: calc(
+        max(0px, (100% - var(--d-sidebar-width) - var(--d-max-width)) / 2) +
+          var(--d-wrap-padding-x, 0px) + var(--d-sidebar-width) +
+          var(--scroll-to-top-side)
+      );
+    }
+  }
+
   button {
     width: 35px;
     height: 35px;
@@ -36,7 +53,7 @@
   }
 
   @include viewport.until(sm) {
-    bottom: 50px;
+    bottom: calc(var(--scroll-to-top-bottom) + 30px);
 
     button {
       width: 45px;
@@ -46,11 +63,17 @@
 
   // in the installed app, clear the bottom bar and the topic progress above it
   .footer-nav-visible & {
-    bottom: calc(var(--footer-nav-height) + env(safe-area-inset-bottom) + 50px);
+    bottom: calc(
+      var(--footer-nav-height) + env(safe-area-inset-bottom) +
+        var(--scroll-to-top-bottom) + 30px
+    );
   }
 
   // the mobile tab bar has the topic progress built in
   .mobile-tab-bar-visible & {
-    bottom: calc(var(--footer-nav-height) + env(safe-area-inset-bottom) + 10px);
+    bottom: calc(
+      var(--footer-nav-height) + env(safe-area-inset-bottom) +
+        var(--scroll-to-top-bottom) - 10px
+    );
   }
 }
