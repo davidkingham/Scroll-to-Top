@@ -1,9 +1,12 @@
 {
   "name": "Scroll to Top",
+  "component": true,
+  "authors": "David Kingham",
   "about_url": "https://github.com/davidkingham/Scroll-to-Top/",
   "license_url": "https://github.com/davidkingham/Scroll-to-Top/blob/master/LICENSE",
-  "component": true,
-   "assets": {
-        "chevron-up": "assets/chevron-up.svg"
-   }
+  "theme_version": "2.0.0",
+  "minimum_discourse_version": "2026.7.0",
+  "maximum_discourse_version": null,
+  "assets": {},
+  "modifiers": {}
 }
