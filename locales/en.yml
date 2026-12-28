@@ -1,0 +1,4 @@
+en:
+  scroll_to_top: "Scroll to top"
+  theme_metadata:
+    description: "Adds a button that takes readers back to the top of the page"
